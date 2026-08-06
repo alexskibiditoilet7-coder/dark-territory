@@ -39,6 +39,8 @@
 * { box-sizing: border-box; }
 
 html {
+  max-width: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
   background: var(--ink);
 }
@@ -46,12 +48,15 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   color: var(--paper);
   background: var(--ink);
   font-family: var(--font-body), Arial, sans-serif;
   font-weight: 400;
 }
+
+main { width: 100%; max-width: 100%; overflow-x: clip; }
 
 body::before {
   position: fixed;
@@ -480,23 +485,38 @@ footer a { color: var(--paper); }
   .ticker__item { gap: 24px; padding-left: 24px; font-size: 10px; }
   .intro { padding: 90px 0 70px; }
   .intro__meta { flex-direction: column; gap: 8px; }
-  .intro__grid { gap: 56px; padding: 68px 0 88px; }
-  .display-title { font-size: clamp(58px, 20vw, 108px); line-height: .76; }
+  .intro__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 68px 0 88px; }
+  .intro__grid > *, .section-heading > *, .work-card, .work-card__bottom > *,
+  .manifesto > *, .contacts__body, .contacts__body > * { min-width: 0; }
+  .display-title {
+    max-width: 100%;
+    font-size: clamp(46px, 14.8vw, 64px);
+    line-height: .78;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
   .service-row { min-height: 130px; grid-template-columns: 34px 1fr 24px; }
   .service-row:hover { padding: 0 10px; }
   .service-row h2 { font-size: 26px; }
   .service-row p { font-size: 11px; }
   .works { padding: 90px 0 100px; }
-  .works-grid { grid-template-columns: 1fr; }
+  .works-grid { grid-template-columns: minmax(0, 1fr); }
   .work-card, .work-card:nth-child(2), .work-card:nth-child(3) { min-height: 440px; padding: 20px; }
-  .work-card h3 { max-width: 78%; font-size: 38px; }
-  .manifesto { grid-template-columns: 1fr; gap: 32px; min-height: auto; padding: 90px 20px; }
+  .work-card__bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .work-card__bottom > span, .work-card h3 { width: 100%; max-width: 100%; }
+  .work-card h3 {
+    font-size: clamp(30px, 9.5vw, 38px);
+    text-align: left;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .manifesto { grid-template-columns: minmax(0, 1fr); gap: 32px; min-height: auto; padding: 90px 20px; }
   .manifesto__mark { width: 160px; }
-  .display-title--quote { font-size: clamp(50px, 15vw, 80px); }
+  .display-title--quote { font-size: clamp(42px, 13.5vw, 58px); }
   .contacts { min-height: 100svh; padding: 110px 0 28px; }
   .contacts__top { flex-direction: column; gap: 8px; font-size: 11px; }
-  .contacts__body { padding: 90px 0 110px; }
-  .display-title--contact { font-size: clamp(64px, 19vw, 98px); }
+  .contacts__body { grid-template-columns: minmax(0, 1fr); gap: 56px; padding: 90px 0 110px; }
+  .display-title--contact { font-size: clamp(42px, 13.5vw, 58px); }
   .contacts__actions { max-width: 100%; margin-left: 0; }
   .contacts__actions a { min-height: 88px; font-size: 14px; }
   footer { grid-template-columns: 1fr auto; }
